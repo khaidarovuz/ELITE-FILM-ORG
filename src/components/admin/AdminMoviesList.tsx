@@ -84,7 +84,7 @@ export const AdminMoviesList: React.FC<AdminMoviesListProps> = ({
             Kinolar ro‘yxati
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400">
-            Jami {movies.length} ta film mavjud (Real-time Supabase Database)
+            Jami {movies.length} ta film mavjud (Real-time Firebase Firestore)
           </p>
         </div>
 

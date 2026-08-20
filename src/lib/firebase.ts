@@ -45,12 +45,12 @@ let isSeeding = false;
 export async function seedDatabaseIfEmpty(): Promise<void> {
   if (isSeeding) return;
   try {
-    const moviesRef = collection(db, MOVIES_COLLECTION);
-    const snap = await getDocs(moviesRef);
+    const genresRef = collection(db, GENRES_COLLECTION);
+    const snap = await getDocs(genresRef);
     
     if (snap.empty) {
       isSeeding = true;
-      console.log('Firebase Firestore is empty. Initializing seed movies & genres...');
+      console.log('Initializing default genres in Firestore...');
       
       // Seed Genres
       for (const genre of DEFAULT_GENRES) {
@@ -61,30 +61,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
           created_at: new Date().toISOString(),
         });
       }
-
-      // Seed Movies
-      for (const movie of INITIAL_MOVIES) {
-        const movieDoc = doc(db, MOVIES_COLLECTION, movie.id);
-        await setDoc(movieDoc, {
-          title: movie.title,
-          slug: movie.slug,
-          code: movie.code,
-          poster_url: movie.poster_url,
-          description: movie.description,
-          year: movie.year,
-          genre: movie.genre,
-          country: movie.country || '',
-          duration: movie.duration || '',
-          rating: movie.rating,
-          telegram_bot_url: movie.telegram_bot_url || `https://t.me/elitefilm_bot?start=${movie.code}`,
-          telegram_channel_url: movie.telegram_channel_url || 'https://t.me/elitefilm_uz',
-          is_new: movie.is_new,
-          featured: movie.featured,
-          created_at: movie.created_at || new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        });
-      }
-      console.log('Firestore seed completed successfully.');
+      console.log('Genres seed completed successfully.');
     }
   } catch (err) {
     console.warn('Auto-seeding error (or using offline cache):', err);
@@ -104,7 +81,7 @@ export async function fetchMovies(): Promise<{ data: Movie[]; error: string | nu
     const snap = await getDocs(moviesRef);
     
     if (snap.empty) {
-      return { data: INITIAL_MOVIES, error: null };
+      return { data: [], error: null };
     }
 
     const movies: Movie[] = snap.docs.map((docSnap) => {
@@ -237,6 +214,22 @@ export async function deleteMovie(id: string, _posterUrl?: string): Promise<{ su
   } catch (err: any) {
     console.error('deleteMovie error:', err);
     return { success: false, error: err.message || 'Kinoni o‘chirishda xatolik yuz berdi' };
+  }
+}
+
+export async function deleteAllMovies(): Promise<{ count: number; error: string | null }> {
+  try {
+    const moviesRef = collection(db, MOVIES_COLLECTION);
+    const snap = await getDocs(moviesRef);
+    let count = 0;
+    for (const docSnap of snap.docs) {
+      await deleteDoc(doc(db, MOVIES_COLLECTION, docSnap.id));
+      count++;
+    }
+    return { count, error: null };
+  } catch (err: any) {
+    console.error('deleteAllMovies error:', err);
+    return { count: 0, error: err.message || 'Barcha kinolarni o‘chirishda xatolik yuz berdi' };
   }
 }
 
