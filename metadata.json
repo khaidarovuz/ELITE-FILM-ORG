@@ -1,0 +1,6 @@
+{
+  "name": "ELITE FILM",
+  "description": "Professional cinema catalog and admin platform for Telegram movie bot with Google Firebase Firestore, Realtime sync, and Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

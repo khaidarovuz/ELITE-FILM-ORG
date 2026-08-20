@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Movies collection: Public read for all users, write access for catalog management
+    match /movies/{movieId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Genres collection: Public read, write access for genre management
+    match /genres/{genreId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Settings collection
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

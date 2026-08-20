@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "movies": {
+      "title": "Movie",
+      "description": "Cinema films directory with codes, poster, genre, and Telegram links",
+      "fields": {
+        "title": { "type": "string", "description": "Title of the movie" },
+        "slug": { "type": "string", "description": "URL-friendly slug" },
+        "code": { "type": "string", "description": "Unique numeric movie code" },
+        "poster_url": { "type": "string", "description": "Poster image URL or base64 data" },
+        "description": { "type": "string", "description": "Overview of the movie" },
+        "year": { "type": "number", "description": "Release year" },
+        "genre": { "type": "string", "description": "Primary genre name" },
+        "country": { "type": "string", "description": "Country of origin" },
+        "duration": { "type": "string", "description": "Duration string (e.g. 2s 15m)" },
+        "rating": { "type": "number", "description": "Rating score out of 10" },
+        "telegram_bot_url": { "type": "string", "description": "Telegram bot deep link with start parameter" },
+        "telegram_channel_url": { "type": "string", "description": "Telegram channel link" },
+        "is_new": { "type": "boolean", "description": "Flag for newly added movies" },
+        "featured": { "type": "boolean", "description": "Flag for featured/popular movies" },
+        "created_at": { "type": "string", "description": "ISO timestamp of creation" },
+        "updated_at": { "type": "string", "description": "ISO timestamp of last update" }
+      },
+      "required": ["title", "slug", "code", "year", "genre"]
+    },
+    "genres": {
+      "title": "Genre",
+      "description": "Categories/genres for organizing films",
+      "fields": {
+        "name": { "type": "string", "description": "Display name of genre" },
+        "slug": { "type": "string", "description": "URL-friendly genre slug" }
+      },
+      "required": ["name", "slug"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Application settings and configurations",
+      "fields": {
+        "telegram_bot_url": { "type": "string" },
+        "telegram_channel_url": { "type": "string" },
+        "admin_email": { "type": "string" }
+      }
+    }
+  }
+}
